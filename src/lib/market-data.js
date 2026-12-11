@@ -37,6 +37,9 @@ const withVariation = (value) => {
  * getServerSideProps/getStaticProps: nada de Date, undefined ni funciones).
  */
 export const getExchangeRates = async () => {
+  // LAB_LOG_CALLS=1 registra cada llamada: sirve para contar cuántas veces
+  // se consulta el backend durante una prueba de carga.
+  if (process.env.LAB_LOG_CALLS === '1') console.info('[market-data] llamada a la fuente');
   await wait(resolveLatency());
 
   return {
